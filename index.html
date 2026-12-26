@@ -11,7 +11,12 @@
         <div class="container">
             <div class="header">
                 <div class="logo">Dreamhome</div>
-                <nav>
+                <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" aria-label="Ouvrir le menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav id="main-navigation" aria-label="Navigation principale">
                     <ul>
                         <li><a href="#bloc1">Accueil</a></li>
                         <li><a href="#bloc5">À propos</a></li>
@@ -24,7 +29,7 @@
             <h1>Trouvez la maison de <span>vos rêves</span></h1>
             </div>
             <div class="bloc1-texte2">
-            <p>Achetez, vendez ou louez facilement<br>avec Dreamhome, votre partenaire immobilier<br>de confiance.</p><br><br>
+            <p>Achetez, vendez ou louez facilement<br>avec Dreamhome, votre partenaire immobilier<br>de confiance.</p>
             </div>
             <a href="#bloc4" class="voir">Voir les biens</a>
         </div>
@@ -117,6 +122,33 @@
       slides.forEach((slide, i) => slide.classList.toggle("active", i === index));
       dots.forEach((button, i) => button.classList.toggle("active", i === index));
     });
+  });
+
+  const menuToggle = document.querySelector(".menu-toggle");
+  const mainNavigation = document.querySelector("#main-navigation");
+
+  const closeMenu = () => {
+    mainNavigation.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+  };
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    mainNavigation.classList.toggle("is-open", !isOpen);
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Ouvrir le menu" : "Fermer le menu");
+  });
+
+  mainNavigation.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menuToggle.focus();
+    }
   });
 </script>
 <div id="bloc5">
